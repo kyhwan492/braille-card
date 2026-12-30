@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>점자 카드</title>
+    <meta name="description" content="이름이나 짧은 문장을 점자 그림으로 바꿔 저장합니다." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b6350'/%3E%3Ccircle cx='22' cy='8' r='4' fill='%23fff'/%3E%3C/svg%3E" />
+    <link rel="modulepreload" href="./dots.js" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div id="card"></div>
+
+    <main>
+      <h1>점자 카드</h1>
+      <form id="form">
+        <label class="text">
+          이름이나 짧은 문장
+          <textarea id="text" rows="2" maxlength="100" autocomplete="off" spellcheck="false"></textarea>
+        </label>
+        <p id="message" role="status">점자 변환기를 불러오고 있습니다.</p>
+
+        <div class="options">
+          <label>바탕 <input type="color" id="paper" /></label>
+          <label>점 <input type="color" id="ink" /></label>
+          <label>한 줄에 <input type="number" id="columns" min="4" max="40" /> 칸</label>
+          <label><input type="checkbox" id="empty" /> 빈 점 자리 보이기</label>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="png" disabled>PNG 저장</button>
+          <button type="button" id="svg" disabled>SVG 저장</button>
+          <button type="button" id="link" disabled>링크 복사</button>
+        </div>
+      </form>
+
+      <section id="reading" hidden>
+        <h2>어떻게 읽나요</h2>
+        <ul id="pairs"></ul>
+      </section>
+
+      <section class="notes">
+        <h2>쓰기 전에</h2>
+        <p>
+          화면으로 보는 그림입니다. 손으로 읽는 점자는 점의 높이와 간격이 정해져 있어서, 안내판이나
+          명함에 이 그림을 그대로 찍으면 안 됩니다.
+        </p>
+        <p>
+          자동으로 바꾼 점자라 틀릴 수 있습니다. 문신이나 선물처럼 고치기 어려운 곳에 쓰려면 점자를
+          아는 분에게 먼저 확인받으세요.
+        </p>
+        <p>
+          적은 글은 서버로 보내지 않습니다. 점역은
+          <a href="https://github.com/dev-five-git/braillify">braillify</a>가 합니다.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
